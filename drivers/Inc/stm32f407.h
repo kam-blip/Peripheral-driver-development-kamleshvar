@@ -38,6 +38,7 @@
 #define GPIOI_BASEADDR			(AHB1_BASEADDR+0x2000)
 #define GPIOJ_BASEADDR			(AHB1_BASEADDR+0x2400)
 #define GPIOK_BASEADDR			(AHB1_BASEADDR+0x2800)
+#define RCC_BASEADDR			(AHB1_BASEADDR+0x3800)
 
 /*BASE ADRESSES OF APB1 BUS PERIFERALS*/
 
@@ -132,6 +133,92 @@ typedef struct
 #define GPIOG   (GPIO_REGDEF_t*)GPIOG_BASEADDR
 #define GPIOH   (GPIO_REGDEF_t*)GPIOH_BASEADDR
 #define GPIOI   (GPIO_REGDEF_t*)GPIOI_BASEADDR
+#define RCC		(RCC_REGDEF_t*)RCC_BASEADDR
+
+
+//macro functions for enabling GPIO clocks
+
+#define GPIOA_CLK_EN()		(RCC-->AHB1ENR |= (1<<0))
+#define GPIOB_CLK_EN()		(RCC-->AHB1ENR |= (1<<1))
+#define GPIOC_CLK_EN()		(RCC-->AHB1ENR |= (1<<2))
+#define GPIOD_CLK_EN()		(RCC-->AHB1ENR |= (1<<3))
+#define GPIOE_CLK_EN()		(RCC-->AHB1ENR |= (1<<4))
+#define GPIOF_CLK_EN()		(RCC-->AHB1ENR |= (1<<5))
+#define GPIOG_CLK_EN()		(RCC-->AHB1ENR |= (1<<6))
+#define GPIOH_CLK_EN()		(RCC-->AHB1ENR |= (1<<7))
+#define GPIOI_CLK_EN()		(RCC-->AHB1ENR |= (1<<8))
+
+
+
+//macro functions for enabling I2C clocks
+
+
+#define I2C1_CLK_EN()		(RCC->APB1ENR |=(1 << 21))
+#define I2C2_CLK_EN()		(RCC->APB1ENR |=(1 << 22))
+#define I2C3_CLK_EN()		(RCC->APB1ENR |=(1 << 23))
+
+
+//Macro functions for enabling SPI clocks
+
+#define SPI1_CLK_EN()		(RCC->APB2ENR |=(1<<12))
+#define SPI2_CLK_EN()		(RCC->APB1ENR |=(1<<14))
+#define SPI3_CLK_EN()		(RCC->APB1ENR |=(1<<15))
+
+
+//macro function for enabling USART clock
+
+#define USART1_CLK_EN()		(RCC->APB2ENR |=(1<<4))
+#define USART2_CLK_EN()		(RCC->APB1ENR |=(1<<17))
+#define USART3_CLK_EN()		(RCC->APB1ENR |=(1<<18))
+#define USART4_CLK_EN()		(RCC->APB1ENR |=(1<<19))
+#define USART5_CLK_EN()		(RCC->APB1ENR |=(1<<20))
+
+//MACRO function for disabling clock of GPIO port
+
+#define GPIOA_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<0))
+#define GPIOB_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<1))
+#define GPIOC_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<2))
+#define GPIOD_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<3))
+#define GPIOE_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<4))
+#define GPIOF_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<5))
+#define GPIOG_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<6))
+#define GPIOH_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<7))
+#define GPIOI_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<8))
+
+
+//MACRO function for disabling clock of I2C clocks
+#define I2C1_CLK_DI()		(RCC->APB1ENR &= ~(1 << 21))
+#define I2C2_CLK_DI()		(RCC->APB1ENR &= ~(1 << 22))
+#define I2C3_CLK_DI()		(RCC->APB1ENR &= ~(1 << 23))
+
+
+//MACRO function for disabling clock of SPI
+#define SPI1_CLK_DI()		(RCC->APB2ENR &= ~(1<<12))
+#define SPI2_CLK_DI()		(RCC->APB1ENR &= ~(1<<14))
+#define SPI3_CLK_DI()		(RCC->APB1ENR &= ~(1<<15))
+
+
+//MACRO function for disabling clock of USART
+#define USART1_CLK_DI()		(RCC->APB2ENR &=(1<<4))
+#define USART2_CLK_DI()		(RCC->APB1ENR &=(1<<17))
+#define USART3_CLK_DI()		(RCC->APB1ENR &=(1<<18))
+#define USART4_CLK_DI()		(RCC->APB1ENR &=(1<<19))
+#define USART5_CLK_DI()		(RCC->APB1ENR &=(1<<20))
+
+//GENERIC macros
+
+#define ENABLE 		1
+#define DISABLE 	0
+#define set 		ENABLE
+#define clear 		DISABLE
+
+
+
+
+
+
+
+
 
 
 

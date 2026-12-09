@@ -1,0 +1,2 @@
+drivers/Src/STM34F407XX_GPIO_DRIVER.o: \
+ ../drivers/Src/STM34F407XX_GPIO_DRIVER.c

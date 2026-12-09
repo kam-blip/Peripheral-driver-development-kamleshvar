@@ -18,8 +18,6 @@
 
 #include <stdint.h>
 #include "stm32f407.h"
-int main(void)
-{
-    /* Loop forever */
-	for(;;);
+int main(void){
+	return 0;
 }
