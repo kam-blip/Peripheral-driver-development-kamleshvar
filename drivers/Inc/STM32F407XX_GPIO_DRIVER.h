@@ -27,6 +27,65 @@ typedef struct{
 
 }GPIO_Handle_t;
 
+//@GPIO_PIN_MODES
+// all possible modes for GPIO
+
+#define GPIO_MODE_IN 		0
+#define GPIO_MODE_OUT 		1
+#define GPIO_MODE_ALTFN 	2
+#define GPIO_MODE_ANALOG 	3
+#define GPIO_MODE_IT_FT		4
+#define GPIO_MODE_IT_RT		5
+#define GPIO_MODE_IT_RFT	6
+
+
+//OUTPUT TYPE MODES
+#define GPIO_OUTPUT_PU		0
+#define GPIO_OUTPUT_PL		1
+
+
+
+
+
+// OUTPUT SPEED MODES
+#define GPIO_SPEED_LOW		0
+#define GPIO_SPEED_MEDIUM	0
+#define GPIO_SPEED_FAST		0
+#define GPIO_SPEED_HIGH		0
+
+//GPIO PIN PULL UP AND PULL DOWN CONFIG
+
+#define GPIO_PUPD_NOPULL	0
+#define GPIO_PUPD_PULLUP	1
+#define GPIO_PUPD_PULLDOWN	2
+
+
+//GPIO ALL POSSIBLE PIN NUMBERS
+
+
+
+#define GPIO_PIN_NO_0		0
+#define GPIO_PIN_NO_1		1
+#define GPIO_PIN_NO_2		2
+#define GPIO_PIN_NO_3		3
+#define GPIO_PIN_NO_4		4
+#define GPIO_PIN_NO_5		5
+#define GPIO_PIN_NO_6		6
+#define GPIO_PIN_NO_7		7
+#define GPIO_PIN_NO_8		8
+#define GPIO_PIN_NO_9		9
+#define GPIO_PIN_NO_10		10
+#define GPIO_PIN_NO_11		11
+#define GPIO_PIN_NO_12		12
+#define GPIO_PIN_NO_13		13
+#define GPIO_PIN_NO_14		14
+#define GPIO_PIN_NO_15		15
+
+
+
+
+
+
 
 //Read and write to and frm pins
 uint8_t GPIO_ReadFrmPin(GPIO_REGDEF_t *pGPIOX,uint8_t pinNumber);

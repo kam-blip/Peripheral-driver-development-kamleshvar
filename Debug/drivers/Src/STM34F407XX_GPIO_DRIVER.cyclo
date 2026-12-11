@@ -1,0 +1,2 @@
+../drivers/Src/STM34F407XX_GPIO_DRIVER.c:38:6:GPIO_init	2
+../drivers/Src/STM34F407XX_GPIO_DRIVER.c:71:6:GPIO_periClockCntrl	20

@@ -11,15 +11,15 @@
  *  Created on: Dec 9, 2026
  *      Author: LETS
  */
-
+#include <stdint.h>
 #ifndef INC_STM32F407XX_GPIO_DRIVER_H_
 #define INC_STM32F407XX_GPIO_DRIVER_H_
-
+#include "stm32f407.h"
 #include "STM32F407XX_GPIO_DRIVER.h"
 
 typedef struct{
 	uint8_t GPIO_PinNumber;
-	uint8_t GPIO_PinMode;
+	uint8_t GPIO_PinMode;  //POSSIBLE VALUES @GPIO_PIN_MODES
 	uint8_t GPIO_Pinspeed;
 	uint8_t GPIO_pinpupdControl;
 	uint8_t GPIO_PinOPType;
@@ -33,6 +33,64 @@ typedef struct{
 
 
 }GPIO_Handle_t;
+
+//initialize and deinitialize
+void GPIO_init(GPIO_Handle_t *pGPIOHANDLE){
+	uint32_t temp;
+
+	//for mode setting
+
+
+	if(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinMode<=3){
+	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinMode<<(2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
+		pGPIOHANDLE->pGPIOX->MODER |= temp ;
+	}
+	else{
+		//interrupt mode will code later
+	}
+
+	temp=0;
+
+
+	//for setting clock speed
+
+	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_Pinspeed<<(2*pGPIOHADLE->GPIO_pinconfig.GPIO_Pinumber));
+	pGPIOHANDLE->pGPIOX->OSPEEDR |= temp;
+	temp=0;
+
+
+	//for setting pull up / down
+
+	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_pinpupdControl<<(2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
+	pGPIOHANDLE->pGPIOX->PUPDR |= temp;
+	temp=0;
+
+	//for settings pins output type
+
+	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinOPType<<(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
+	pGPIOHANDLE->pGPIOX->OTYPER |= temp;
+
+
+	//for setting alternate functions
+
+	temp1=
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+void GPIO_deinit(GPIO_REGDEF_t *pGPIOX);
 
 
 
@@ -104,20 +162,6 @@ void GPIO_periClockCntrl(GPIO_REGDEF_t *pGPIOX , uint8_t EorD){
 
 
 
-//initialize and deinitialize
-void GPIO_init(GPIO_Handle_t *pGPIOHANDLE){
-
-
-
-
-}
-
-
-
-
-
-
-void GPIO_deinit(GPIO_REGDEF_t *pGPIOX);
 
 
 

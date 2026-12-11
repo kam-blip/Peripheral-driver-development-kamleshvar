@@ -72,8 +72,8 @@ typedef struct
 	__vo uint32_t ODR;		//GPIO port output data register
 	__vo uint32_t BSRR;		//GPIO port bit set/reset register
 	__vo uint32_t LCKR;		//GPIO port configuration lock register
-	__vo uint32_t AFRL;		//GPIO alternate function low register
-	__vo uint32_t AFRH;		//GPIO alternate function high register
+	__vo uint32_t AFR[0];		//GPIO alternate function low register
+	__vo uint32_t AFR[1];		//GPIO alternate function high register
 
 }GPIO_REGDEF_t;
 
@@ -124,29 +124,29 @@ typedef struct
 
 /* GPIO TYPECASTED ADRESSES (OR) PERIPHERAL TYPECASTED BASE ADDRESSES */
 
-#define GPIOA   (GPIO_REGDEF_t*)GPIOA_BASEADDR
-#define GPIOB   (GPIO_REGDEF_t*)GPIOB_BASEADDR
-#define GPIOC   (GPIO_REGDEF_t*)GPIOC_BASEADDR
-#define GPIOD   (GPIO_REGDEF_t*)GPIOD_BASEADDR
-#define GPIOE   (GPIO_REGDEF_t*)GPIOE_BASEADDR
-#define GPIOF   (GPIO_REGDEF_t*)GPIOF_BASEADDR
-#define GPIOG   (GPIO_REGDEF_t*)GPIOG_BASEADDR
-#define GPIOH   (GPIO_REGDEF_t*)GPIOH_BASEADDR
-#define GPIOI   (GPIO_REGDEF_t*)GPIOI_BASEADDR
-#define RCC		(RCC_REGDEF_t*)RCC_BASEADDR
+#define GPIOA   ((GPIO_REGDEF_t*)GPIOA_BASEADDR)
+#define GPIOB   ((GPIO_REGDEF_t*)GPIOB_BASEADDR)
+#define GPIOC   ((GPIO_REGDEF_t*)GPIOC_BASEADDR)
+#define GPIOD   ((GPIO_REGDEF_t*)GPIOD_BASEADDR)
+#define GPIOE   ((GPIO_REGDEF_t*)GPIOE_BASEADDR)
+#define GPIOF   ((GPIO_REGDEF_t*)GPIOF_BASEADDR)
+#define GPIOG   ((GPIO_REGDEF_t*)GPIOG_BASEADDR)
+#define GPIOH   ((GPIO_REGDEF_t*)GPIOH_BASEADDR)
+#define GPIOI   ((GPIO_REGDEF_t*)GPIOI_BASEADDR)
+#define RCC		((RCC_REGDEF_t*)RCC_BASEADDR)
 
 
 //macro functions for enabling GPIO clocks
 
-#define GPIOA_CLK_EN()		(RCC-->AHB1ENR |= (1<<0))
-#define GPIOB_CLK_EN()		(RCC-->AHB1ENR |= (1<<1))
-#define GPIOC_CLK_EN()		(RCC-->AHB1ENR |= (1<<2))
-#define GPIOD_CLK_EN()		(RCC-->AHB1ENR |= (1<<3))
-#define GPIOE_CLK_EN()		(RCC-->AHB1ENR |= (1<<4))
-#define GPIOF_CLK_EN()		(RCC-->AHB1ENR |= (1<<5))
-#define GPIOG_CLK_EN()		(RCC-->AHB1ENR |= (1<<6))
-#define GPIOH_CLK_EN()		(RCC-->AHB1ENR |= (1<<7))
-#define GPIOI_CLK_EN()		(RCC-->AHB1ENR |= (1<<8))
+#define GPIOA_CLK_EN()		(RCC->AHB1ENR |= (1<<0))
+#define GPIOB_CLK_EN()		(RCC->AHB1ENR |= (1<<1))
+#define GPIOC_CLK_EN()		(RCC->AHB1ENR |= (1<<2))
+#define GPIOD_CLK_EN()		(RCC->AHB1ENR |= (1<<3))
+#define GPIOE_CLK_EN()		(RCC->AHB1ENR |= (1<<4))
+#define GPIOF_CLK_EN()		(RCC->AHB1ENR |= (1<<5))
+#define GPIOG_CLK_EN()		(RCC->AHB1ENR |= (1<<6))
+#define GPIOH_CLK_EN()		(RCC->AHB1ENR |= (1<<7))
+#define GPIOI_CLK_EN()		(RCC->AHB1ENR |= (1<<8))
 
 
 
@@ -175,15 +175,15 @@ typedef struct
 
 //MACRO function for disabling clock of GPIO port
 
-#define GPIOA_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<0))
-#define GPIOB_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<1))
-#define GPIOC_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<2))
-#define GPIOD_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<3))
-#define GPIOE_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<4))
-#define GPIOF_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<5))
-#define GPIOG_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<6))
-#define GPIOH_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<7))
-#define GPIOI_CLK_DI()		(RCC-->AHB1ENR &= ~(1<<8))
+#define GPIOA_CLK_DI()		(RCC->AHB1ENR &= ~(1<<0))
+#define GPIOB_CLK_DI()		(RCC->AHB1ENR &= ~(1<<1))
+#define GPIOC_CLK_DI()		(RCC->AHB1ENR &= ~(1<<2))
+#define GPIOD_CLK_DI()		(RCC->AHB1ENR &= ~(1<<3))
+#define GPIOE_CLK_DI()		(RCC->AHB1ENR &= ~(1<<4))
+#define GPIOF_CLK_DI()		(RCC->AHB1ENR &= ~(1<<5))
+#define GPIOG_CLK_DI()		(RCC->AHB1ENR &= ~(1<<6))
+#define GPIOH_CLK_DI()		(RCC->AHB1ENR &= ~(1<<7))
+#define GPIOI_CLK_DI()		(RCC->AHB1ENR &= ~(1<<8))
 
 
 //MACRO function for disabling clock of I2C clocks
