@@ -72,8 +72,8 @@ typedef struct
 	__vo uint32_t ODR;		//GPIO port output data register
 	__vo uint32_t BSRR;		//GPIO port bit set/reset register
 	__vo uint32_t LCKR;		//GPIO port configuration lock register
-	__vo uint32_t AFR[0];		//GPIO alternate function low register
-	__vo uint32_t AFR[1];		//GPIO alternate function high register
+	__vo uint32_t AFR[2];		//GPIO alternate function low register
+			//GPIO alternate function high register
 
 }GPIO_REGDEF_t;
 
@@ -90,6 +90,7 @@ typedef struct
 	__vo uint32_t AHB1RSTR;
 	__vo uint32_t AHB2RSTR;
 	__vo uint32_t AHB3RSTR;
+		uint32_t Reserved0;
 	__vo uint32_t APB1RSTR;
 	__vo uint32_t APB2RSTR;
 	 uint32_t Reserved1;
@@ -110,30 +111,50 @@ typedef struct
 	__vo uint32_t APB2LPENR;
 	uint32_t Reserved7;
 	uint32_t Reserved8;
-	__vo uint32_t BDC;
+	__vo uint32_t BDCR;
 	__vo uint32_t CSR;
 	 uint32_t Reserved9;
 	 uint32_t Reserved10;
 	__vo uint32_t SSCGR;
 	__vo uint32_t PLLI2SCFGR;
-	__vo uint32_t PLLSAICFGR;
-	__vo uint32_t DCKCFGR;
+
 
 }RCC_REGDEF_t;
 
 
+typedef struct{
+	__vo uint32_t EXTI_IMR;
+	__vo uint32_t EXTI_EMR;
+	__vo uint32_t EXTI_RTSR;
+	__vo uint32_t EXTI_FTSR;
+	__vo uint32_t EXTI_SWIER;
+	__vo uint32_t EXTI_PR;
+
+}EXTI_REGDEF_t;
+
+
+typedef struct{
+	__vo uint32_t SYSCFG_MEMRMP;
+	__vo uint32_t SYSCFG_PMC;
+	__vo uint32_t SYSCFG_EXTICR[4];
+	__vo uint32_t SYSCFG_CMPCR;
+}SYSCFG_REGDEF_t;
+
+
 /* GPIO TYPECASTED ADRESSES (OR) PERIPHERAL TYPECASTED BASE ADDRESSES */
 
-#define GPIOA   ((GPIO_REGDEF_t*)GPIOA_BASEADDR)
-#define GPIOB   ((GPIO_REGDEF_t*)GPIOB_BASEADDR)
-#define GPIOC   ((GPIO_REGDEF_t*)GPIOC_BASEADDR)
-#define GPIOD   ((GPIO_REGDEF_t*)GPIOD_BASEADDR)
-#define GPIOE   ((GPIO_REGDEF_t*)GPIOE_BASEADDR)
-#define GPIOF   ((GPIO_REGDEF_t*)GPIOF_BASEADDR)
-#define GPIOG   ((GPIO_REGDEF_t*)GPIOG_BASEADDR)
-#define GPIOH   ((GPIO_REGDEF_t*)GPIOH_BASEADDR)
-#define GPIOI   ((GPIO_REGDEF_t*)GPIOI_BASEADDR)
-#define RCC		((RCC_REGDEF_t*)RCC_BASEADDR)
+#define GPIOA 	  ((GPIO_REGDEF_t*)GPIOA_BASEADDR)
+#define GPIOB 	  ((GPIO_REGDEF_t*)GPIOB_BASEADDR)
+#define GPIOC 	  ((GPIO_REGDEF_t*)GPIOC_BASEADDR)
+#define GPIOD  	 ((GPIO_REGDEF_t*)GPIOD_BASEADDR)
+#define GPIOE  	 ((GPIO_REGDEF_t*)GPIOE_BASEADDR)
+#define GPIOF  	 ((GPIO_REGDEF_t*)GPIOF_BASEADDR)
+#define GPIOG 	  ((GPIO_REGDEF_t*)GPIOG_BASEADDR)
+#define GPIOH 	  ((GPIO_REGDEF_t*)GPIOH_BASEADDR)
+#define GPIO 	  ((GPIO_REGDEF_t*)GPIOI_BASEADDR)
+#define RCC			((RCC_REGDEF_t*)RCC_BASEADDR)
+#define EXTI		((EXTI_REGDEF_t*)EXTI_BASEADDR)
+#define SYSCFG	((SYSCFG_REGDEF_t*)SYSCFG_BASEADDR)
 
 
 //macro functions for enabling GPIO clocks
@@ -186,6 +207,19 @@ typedef struct
 #define GPIOI_CLK_DI()		(RCC->AHB1ENR &= ~(1<<8))
 
 
+//MACRO function for resetting the clock of GPIO port
+
+#define GPIOA_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<0)); (RCC->AHB1RSTR &= ~(1<<0));}while(0)
+#define GPIOB_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<1)); (RCC->AHB1RSTR &= ~(1<<1));}while(0)
+#define GPIOC_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<2)); (RCC->AHB1RSTR &= ~(1<<2));}while(0)
+#define GPIOD_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<3)); (RCC->AHB1RSTR &= ~(1<<3));}while(0)
+#define GPIOE_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<4)); (RCC->AHB1RSTR &= ~(1<<4));}while(0)
+#define GPIOF_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<5)); (RCC->AHB1RSTR &= ~(1<<5));}while(0)
+#define GPIOG_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<6)); (RCC->AHB1RSTR &= ~(1<<6));}while(0)
+#define GPIOH_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<7)); (RCC->AHB1RSTR &= ~(1<<7));}while(0)
+#define GPIOI_CLK_RESET()		do {(RCC->AHB1RSTR |= (1<<8)); (RCC->AHB1RSTR &= ~(1<<8));}while(0)
+
+
 //MACRO function for disabling clock of I2C clocks
 #define I2C1_CLK_DI()		(RCC->APB1ENR &= ~(1 << 21))
 #define I2C2_CLK_DI()		(RCC->APB1ENR &= ~(1 << 22))
@@ -222,7 +256,7 @@ typedef struct
 
 
 
-
+#include "STM32F407XX_GPIO_DRIVER.h"
 
 
 

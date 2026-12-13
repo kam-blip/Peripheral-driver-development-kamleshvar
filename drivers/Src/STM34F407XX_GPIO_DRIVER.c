@@ -13,7 +13,7 @@
  */
 #include <stdint.h>
 #ifndef INC_STM32F407XX_GPIO_DRIVER_H_
-#define INC_STM32F407XX_GPIO_DRIVER_H_
+
 #include "stm32f407.h"
 #include "STM32F407XX_GPIO_DRIVER.h"
 
@@ -43,10 +43,18 @@ void GPIO_init(GPIO_Handle_t *pGPIOHANDLE){
 
 	if(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinMode<=3){
 	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinMode<<(2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
+	pGPIOHANDLE->pGPIOX->MODER &= ~(3U<<(2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber)) ;
 		pGPIOHANDLE->pGPIOX->MODER |= temp ;
 	}
 	else{
-		//interrupt mode will code later
+		if(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinMode==GPIO_MODE_IT_FT){
+			EXTI->EXTI_RTSR &= ~(1<<pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber);
+			EXTI->EXTI_FTSR |= (1<<pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber) ;
+		}
+		else if(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinMode==GPIO_MODE_IT_RT){
+			EXTI->EXTI_FTSR &= ~(1<<pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber) ;
+			EXTI->EXTI_RTSR |= (1<<pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber);
+		}
 	}
 
 	temp=0;
@@ -54,34 +62,39 @@ void GPIO_init(GPIO_Handle_t *pGPIOHANDLE){
 
 	//for setting clock speed
 
-	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_Pinspeed<<(2*pGPIOHADLE->GPIO_pinconfig.GPIO_Pinumber));
+	temp = pGPIOHANDLE->GPIO_pinconfig.GPIO_Pinspeed<<(2*(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
+	pGPIOHANDLE->pGPIOX->OSPEEDR &= ~(3U<<(2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
 	pGPIOHANDLE->pGPIOX->OSPEEDR |= temp;
 	temp=0;
 
 
 	//for setting pull up / down
 
-	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_pinpupdControl<<(2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
-	pGPIOHANDLE->pGPIOX->PUPDR |= temp;
+	temp = pGPIOHANDLE->GPIO_pinconfig.GPIO_pinpupdControl;
+
+	pGPIOHANDLE->pGPIOX->PUPDR &= ~(3U << 2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber);
+	pGPIOHANDLE->pGPIOX->PUPDR |= (temp << 2*pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber);
 	temp=0;
 
 	//for settings pins output type
 
 	temp=(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinOPType<<(pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber));
+	pGPIOHANDLE->pGPIOX->OTYPER &= ~(1<<pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber);
 	pGPIOHANDLE->pGPIOX->OTYPER |= temp;
-
+	temp=0;
 
 	//for setting alternate functions
 
-	temp1=
+	uint8_t temp1 = pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber / 8U;
+	uint8_t temp2 = pGPIOHANDLE->GPIO_pinconfig.GPIO_PinNumber % 8U;
 
+	uint32_t pos = 4U * temp2;
 
+	temp = pGPIOHANDLE->GPIO_pinconfig.GPIO_PinAltfunMode;
 
+	pGPIOHANDLE->pGPIOX->AFR[temp1] &= ~(0xFU << pos);
 
-
-
-
-
+	pGPIOHANDLE->pGPIOX->AFR[temp1] |= (temp << pos);
 
 }
 
@@ -90,7 +103,37 @@ void GPIO_init(GPIO_Handle_t *pGPIOHANDLE){
 
 
 
-void GPIO_deinit(GPIO_REGDEF_t *pGPIOX);
+void GPIO_deinit(GPIO_REGDEF_t *pGPIOX){
+	if(pGPIOX==GPIOA){
+				GPIOA_CLK_RESET();
+			}
+			else if(pGPIOX==GPIOB){
+				GPIOB_CLK_RESET();
+			}
+			else if(pGPIOX==GPIOC){
+						GPIOC_CLK_RESET();
+					}
+			else if(pGPIOX==GPIOD){
+						GPIOD_CLK_RESET();
+					}
+			else if(pGPIOX==GPIOE){
+						GPIOE_CLK_RESET();
+					}
+			else if(pGPIOX==GPIOF){
+						GPIOF_CLK_RESET();
+					}
+			else if(pGPIOX==GPIOG){
+						GPIOG_CLK_RESET();
+					}
+			else if(pGPIOX==GPIOH){
+						GPIOH_CLK_RESET();
+							}
+			else if(pGPIOX==GPIOI){
+								GPIOI_CLK_RESET();
+							}
+
+
+}
 
 
 
@@ -165,14 +208,57 @@ void GPIO_periClockCntrl(GPIO_REGDEF_t *pGPIOX , uint8_t EorD){
 
 
 
-//Read and write to and frm pins
-uint8_t GPIO_ReadFrmPin(GPIO_REGDEF_t *pGPIOX,uint8_t pinNumber);
-uint16_t GPIO_ReadFrmPort(GPIO_REGDEF_t *pGPIOX,uint8_t pinNumber);
-void GPIO_WriteToPin(GPIO_REGDEF_t *pGPIOX,uint8_t pinNumber,uint8_t value);
-void GPIO_WriteToPort(GPIO_REGDEF_t *pGPIOX,uint8_t value);
+//READ FROM A SINGLE PIN
+
+uint8_t GPIO_ReadFrmPin(GPIO_REGDEF_t *pGPIOX,uint8_t pin_number){
+
+	uint8_t value;
+
+	value= pGPIOX->IDR >> pin_number & 0x00000001;
+
+	return value;
+
+
+}
+
+
+// READ FROM A PORT
+
+uint16_t GPIO_ReadFrmPort(GPIO_REGDEF_t *pGPIOX,uint8_t pinNumber){
+
+	uint8_t value;
+
+	value = pGPIOX->IDR;
+
+	return value;
+}
+
+
+// WRITE VALUE TO THE PORT
+
+void GPIO_WriteToPin(GPIO_REGDEF_t *pGPIOX,uint8_t pinNumber,uint8_t value){
+
+	if(value==1){
+		pGPIOX->ODR |= (1<<pinNumber);
+	}
+	else if (value==0){
+		pGPIOX->ODR &= ~(1<<pinNumber);
+	}
+}
+
+// WRITE VALUE TO THE PORT
+void GPIO_WriteToPort(GPIO_REGDEF_t *pGPIOX,uint8_t value){
+	pGPIOX->ODR=value;
+}
+
+
+
+
 
 //toggle pins
-void GPIO_ToggleOutputPin(GPIO_REGDEF_t *pGPIOX , uint8_t pinNumber);
+void GPIO_ToggleOutputPin(GPIO_REGDEF_t *pGPIOX , uint8_t pinNumber){
+	pGPIOX->ODR ^= (1<< pinNumber);
+}
 
 
 

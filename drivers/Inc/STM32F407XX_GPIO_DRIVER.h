@@ -5,6 +5,7 @@
  *      Author: LETS
  */
 
+
 #ifndef INC_STM32F407XX_GPIO_DRIVER_H_
 #define INC_STM32F407XX_GPIO_DRIVER_H_
 
@@ -40,8 +41,8 @@ typedef struct{
 
 
 //OUTPUT TYPE MODES
-#define GPIO_OUTPUT_PU		0
-#define GPIO_OUTPUT_PL		1
+#define GPIO_OUTPUT_PP		0
+#define GPIO_OUTPUT_OD		1
 
 
 
@@ -49,9 +50,9 @@ typedef struct{
 
 // OUTPUT SPEED MODES
 #define GPIO_SPEED_LOW		0
-#define GPIO_SPEED_MEDIUM	0
-#define GPIO_SPEED_FAST		0
-#define GPIO_SPEED_HIGH		0
+#define GPIO_SPEED_MEDIUM	1
+#define GPIO_SPEED_FAST		2
+#define GPIO_SPEED_HIGH		3
 
 //GPIO PIN PULL UP AND PULL DOWN CONFIG
 
