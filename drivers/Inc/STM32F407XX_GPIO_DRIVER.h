@@ -9,7 +9,6 @@
 #ifndef INC_STM32F407XX_GPIO_DRIVER_H_
 #define INC_STM32F407XX_GPIO_DRIVER_H_
 
-#include "STM32F407XX_GPIO_DRIVER.h"
 
 typedef struct{
 	uint8_t GPIO_PinNumber;

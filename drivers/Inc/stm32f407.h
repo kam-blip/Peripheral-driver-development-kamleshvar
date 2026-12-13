@@ -151,7 +151,7 @@ typedef struct{
 #define GPIOF  	 ((GPIO_REGDEF_t*)GPIOF_BASEADDR)
 #define GPIOG 	  ((GPIO_REGDEF_t*)GPIOG_BASEADDR)
 #define GPIOH 	  ((GPIO_REGDEF_t*)GPIOH_BASEADDR)
-#define GPIO 	  ((GPIO_REGDEF_t*)GPIOI_BASEADDR)
+#define GPIO 	  ((GPIO_REGDEF_t*)GPIO_BASEADDR)
 #define RCC			((RCC_REGDEF_t*)RCC_BASEADDR)
 #define EXTI		((EXTI_REGDEF_t*)EXTI_BASEADDR)
 #define SYSCFG	((SYSCFG_REGDEF_t*)SYSCFG_BASEADDR)
@@ -233,11 +233,11 @@ typedef struct{
 
 
 //MACRO function for disabling clock of USART
-#define USART1_CLK_DI()		(RCC->APB2ENR &=(1<<4))
-#define USART2_CLK_DI()		(RCC->APB1ENR &=(1<<17))
-#define USART3_CLK_DI()		(RCC->APB1ENR &=(1<<18))
-#define USART4_CLK_DI()		(RCC->APB1ENR &=(1<<19))
-#define USART5_CLK_DI()		(RCC->APB1ENR &=(1<<20))
+#define USART1_CLK_DI()		(RCC->APB2ENR &=~(1<<4))
+#define USART2_CLK_DI()		(RCC->APB1ENR &=~(1<<17))
+#define USART3_CLK_DI()		(RCC->APB1ENR &=~(1<<18))
+#define USART4_CLK_DI()		(RCC->APB1ENR &=~(1<<19))
+#define USART5_CLK_DI()		(RCC->APB1ENR &=~(1<<20))
 
 //GENERIC macros
 
